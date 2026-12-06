@@ -639,7 +639,7 @@ html, body {
 }
 
 /* =========================================================
-   SLIDE 01: HERO LAYOUT (FOTO FULL DARI PALING ATAS KE BAWAH)
+   SLIDE 01: HERO LAYOUT (FLEKSIBEL LAPTOP & HP)
    ========================================================= */
 .hero-wrapper {
     display: flex;
@@ -673,9 +673,10 @@ html, body {
     background: rgba(58, 108, 244, 0.14);
     border: 1px solid rgba(78, 158, 255, 0.32);
     color: var(--primary-bright);
-    font-size: 0.82rem;
+    font-size: clamp(0.74rem, 1.1vw, 0.84rem);
     font-weight: 600;
     margin-bottom: 22px;
+    max-width: 100%;
 }
 
 .pulse-dot {
@@ -694,7 +695,7 @@ html, body {
 }
 
 .hero-greeting {
-    font-size: 1.1rem;
+    font-size: clamp(0.98rem, 1.4vw, 1.12rem);
     color: var(--text-muted);
     font-weight: 500;
     margin-bottom: 6px;
@@ -716,10 +717,11 @@ html, body {
     -webkit-text-fill-color: transparent;
 }
 
+/* Role Rotator Fleksibel (Tinggi Otomatis Menyesuaikan Layar Laptop & HP) */
 .role-rotator {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin-bottom: 20px;
     max-width: 100%;
 }
@@ -734,32 +736,53 @@ html, body {
 }
 
 .animated-text {
-    height: 46px;
-    overflow: hidden;
+    display: grid;
+    align-items: center;
     min-width: 0;
+    flex: 1;
 }
 
 .animated-text h3 {
-    font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.95rem);
     font-weight: 700;
-    line-height: 46px;
-    white-space: nowrap;
+    line-height: 1.28;
     color: var(--primary-bright);
+    opacity: 0;
+    transform: translateY(14px);
+    animation: roleCycle 6s var(--ease-expo) infinite;
 }
 
-.animated-text h3:first-child {
-    animation: roleSlide 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.animated-text h3:nth-child(1) {
+    animation-delay: 0s;
 }
 
-@keyframes roleSlide {
-    0%, 20% { margin-top: 0; }
-    33%, 53% { margin-top: -46px; }
-    66%, 86% { margin-top: -92px; }
-    100% { margin-top: 0; }
+.animated-text h3:nth-child(2) {
+    animation-delay: 2s;
+}
+
+.animated-text h3:nth-child(3) {
+    animation-delay: 4s;
+}
+
+@keyframes roleCycle {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    7%, 27% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    34%, 100% {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
 }
 
 .hero-summary {
-    font-size: 1.02rem;
+    font-size: clamp(0.94rem, 1.2vw, 1.04rem);
     line-height: 1.7;
     color: var(--text-muted);
     max-width: 520px;
@@ -770,7 +793,7 @@ html, body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
 }
 
 .btn-primary {
@@ -1622,17 +1645,18 @@ html, body {
    ========================================================= */
 @media (max-width: 1120px) {
     .slide-scroll-area {
-        padding: 80px 32px 110px;
+        padding: 80px 32px 115px;
     }
 
     .hero-wrapper {
-        padding: 80px 32px 110px;
+        padding: 80px 32px 115px;
         align-items: flex-start;
         overflow-y: auto;
     }
 
     .hero-grid {
         height: auto;
+        gap: 32px;
     }
 
     .hero-left {
@@ -1701,37 +1725,7 @@ html, body {
 
     .slide-scroll-area,
     .hero-wrapper {
-        padding: 68px 18px 105px;
-    }
-
-    .status-badge {
-        font-size: 0.74rem;
-        padding: 7px 13px;
-    }
-
-    .role-rotator {
-        gap: 10px;
-    }
-
-    .animated-text {
-        height: 36px;
-    }
-
-    .animated-text h3 {
-        font-size: clamp(0.95rem, 4.2vw, 1.15rem);
-        line-height: 36px;
-        white-space: nowrap;
-    }
-
-    .animated-text h3:first-child {
-        animation: roleSlideMobile 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    @keyframes roleSlideMobile {
-        0%, 20% { margin-top: 0; }
-        33%, 53% { margin-top: -36px; }
-        66%, 86% { margin-top: -72px; }
-        100% { margin-top: 0; }
+        padding: 68px 20px 110px;
     }
 
     .hero-visual-card {
