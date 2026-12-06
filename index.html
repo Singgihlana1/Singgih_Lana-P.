@@ -6,339 +6,686 @@
     <title>Singgih Lana Pratikna</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
-
 <body>
 
-<header>
-   <nav class="navigation">
-    <a href="#main">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skill-page">Skill</a>
-    <a href="#services">Activity</a>
-    <a href="#projects">Documentation</a>
-    <a href="#work">Project</a>
-</nav>
+    <!-- AMBIENT AI BACKGROUND LAYERS (ON FULL BLACK) -->
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
 
-</header>
-
-<!-- FOR BG VIDEO -->
-<!-- <section class="main" id="main">
-    <video autoplay muted loop playsinline class="bg-video">
-        <source src="image/BINDES.mp4" type="video/mp4">
-    </video> -->
-
-<!-- FOR BG FOTO -->    
-<section class="main" id="main">
-    
-    <img src="image/61.jpg" alt="Background Home" class="bg-image">
-    
-    <div class="content">
-        <h2 data-aos="fade-right"><br><span>Singgih Lana Pratikna</span></h2>
-
-        <div class="animated-text" data-aos="fade-left">
-            <h3>Electrical</h3>
-            <h3>Engineering</h3>
-            <h3>Student</h3>
-        </div>
-
-        <a href="#" class="btn" data-aos="zoom-out">View my history </a>
-
-        <div class="media-icons">
-            <a href="https://www.linkedin.com/" target="_blank"><i class="ph ph-linkedin-logo"></i></a>
-            <a href="https://www.instagram.com/" target="_blank"><i class="ph ph-instagram-logo"></i></a>
-            <a href="https://x.com/LanaSinggi665" target="_blank"><i class="ph ph-x-logo"></i> </a>
-            <a href="https://steamcommunity.com/profiles/76561199229599932/" target="_blank"><i class="ph ph-steam-logo"></i> </a>
+    <!-- MINIMAL SLIDE PROGRESS HUD (TOP-LEFT) -->
+    <div class="slide-hud" aria-hidden="true">
+        <div class="hud-brand">PORTOFOLIO<span class="dot"></span></div>
+        <div class="hud-bars" id="hudBars">
+            <span class="hud-bar active" data-index="0"></span>
+            <span class="hud-bar" data-index="1"></span>
+            <span class="hud-bar" data-index="2"></span>
+            <span class="hud-bar" data-index="3"></span>
+            <span class="hud-bar" data-index="4"></span>
+            <span class="hud-bar" data-index="5"></span>
+            <span class="hud-bar" data-index="6"></span>
         </div>
     </div>
-</section>
 
-<section class="about" id="about">
-    <div class="title">
-        <h2 class="section-title" data-aos="fade-up">About Me </h2>
-    </div>
+    <!-- TOMBOL BACK SLIDE (IKON PANAH KIRI) -->
+    <button class="edge-slide-trigger prev-trigger" id="prevSlideBtn" aria-label="Previous Slide">
+        <div class="edge-icon-circle secondary">
+            <i class="ph-bold ph-arrow-left"></i>
+        </div>
+        <div class="edge-meta align-left">
+            <span class="edge-kicker">BACK</span>
+            <span class="edge-label" id="prevSlideLabel">Projects</span>
+        </div>
+    </button>
 
-    <div class="content">
-        <div class="column col-left" data-aos="fade-right">
-            <div class="img-card">
-                <img src="Image/FotoSinggih.jpeg" alt="">
+    <!-- TOMBOL NEXT SLIDE (IKON PANAH KANAN) -->
+    <button class="edge-slide-trigger next-trigger" id="nextSlideBtn" aria-label="Next Slide">
+        <div class="edge-meta align-right">
+            <span class="edge-counter" id="slideCounter">01 / 07</span>
+            <span class="edge-label" id="nextSlideLabel">Next: About</span>
+        </div>
+        <div class="edge-icon-circle primary">
+            <svg class="progress-ring" width="56" height="56">
+                <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" fill="transparent" r="25" cx="28" cy="28"/>
+                <circle class="progress-ring-fill" id="progressRing" stroke="#7dd3fc" stroke-width="2.5" fill="transparent" r="25" cx="28" cy="28"/>
+            </svg>
+            <i class="ph-bold ph-arrow-right" id="nextArrowIcon"></i>
+        </div>
+    </button>
+
+    <!-- =========================================================
+         OVERLAY 1: 7 EFEK TRANSISI OVERLAY UNIK (IN & OUT + 1s DELAY)
+         ========================================================= -->
+    <div class="curtain-overlay fx-holo-radar" id="curtainOverlay" aria-hidden="true">
+        <!-- Layer 1: Holo Radar Rings (Slide 01) -->
+        <div class="fx-layer layer-radar">
+            <div class="radar-circle c1"></div>
+            <div class="radar-circle c2"></div>
+            <div class="radar-sweep"></div>
+        </div>
+
+        <!-- Layer 2: Vertical Blast Doors (Slide 02) -->
+        <div class="fx-layer layer-doors">
+            <div class="door-left"></div>
+            <div class="door-right"></div>
+        </div>
+
+        <!-- Layer 3: Diagonal Dual-Slice (Slide 03) -->
+        <div class="fx-layer layer-diagonal">
+            <div class="diag-top"></div>
+            <div class="diag-bottom"></div>
+        </div>
+
+        <!-- Layer 4: Alternating Horizontal Bars (Slide 04) -->
+        <div class="fx-layer layer-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Layer 5: 3D Perspective Gate (Slide 05) -->
+        <div class="fx-layer layer-3d-gate">
+            <div class="gate-frame"></div>
+        </div>
+
+        <!-- Layer 6: 3D Louver Blades (Slide 06) -->
+        <div class="fx-layer layer-blades">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Layer 7: Laser Scan Curtain (Slide 07) -->
+        <div class="fx-layer layer-laser">
+            <div class="laser-beam"></div>
+        </div>
+
+        <!-- Konten Teks Overlay -->
+        <div class="curtain-inner">
+            <span class="curtain-step" id="curtainStep">SECTION 01</span>
+            <div class="curtain-title-mask">
+                <h2 class="curtain-title" id="curtainTitle">HOME</h2>
+            </div>
+            <p class="curtain-sub" id="curtainSub">Electrical Engineering &amp; IoT Showcase</p>
+            <div class="curtain-loader">
+                <div class="curtain-loader-fill" id="curtainLoaderFill"></div>
             </div>
         </div>
-
-        <div class="column col-right" data-aos="fade-left">
-            <h2 class="content-title">Hi! i'm Singgih Lana Pratikna</h2>
-            <p class="paragraph-text">
-                I am a second-year Electrical Engineering student at the National Institute of Technology Bandung with a strong interest in instrumentation systems, electrical systems, and panel design.
-                In addition to academic activities, I am also active in the Electrical Engineering Student Association during my spare time,
-                i use my time to learn technical software such as AutoCAD Electrical, ETAP, DIgSILENT, and other software. I also enjoy fishing as a hobby to maintain balance and recharge my energy.
-            </p> 
-            <a href="#" class="btn">See more</a>
-        </div>
-    </div>
-</section>
-
-<section id="experience">
-    <div class="title">
-        <h2 class="section-title">Experience</h2>
     </div>
 
-    <div class="experience-container">
+    <!-- MAIN SLIDE DECK CONTAINER -->
+    <main class="deck-viewport" id="deckViewport">
 
-        <div class="experience-box">
-            <div class="col-left">
-                <div class="img-card">
-                    <img src="image/foto15.jpeg" alt="">
+        <!-- =========================================================
+             SLIDE 01: HOME / HERO (Efek Overlay: fx-holo-radar)
+             ========================================================= -->
+        <section class="slide-panel active" id="main"
+            data-step="SECTION 01"
+            data-title="HOME"
+            data-sub="Electrical Engineering & Instrumentation"
+            data-short="Home"
+            data-fx="fx-holo-radar">
+            <div class="slide-scroll-area hero-wrapper">
+                <div class="hero-grid">
+                    <!-- Kolom Kiri -->
+                    <div class="hero-left stagger-item" style="--d: 0.05s">
+                        <div class="status-badge">
+                            <span class="pulse-dot"></span>
+                            Electrical Engineering • Instrumentation &amp; AIoT
+                        </div>
+
+                        <p class="hero-greeting">Hello, I'm</p>
+                        <h1 class="hero-name">Singgih Lana <span>Pratikna</span></h1>
+
+                        <div class="role-rotator">
+                            <span class="role-indicator"></span>
+                            <div class="animated-text">
+                                <h3>Electrical</h3>
+                                <h3>Engineering</h3>
+                                <h3>Student</h3>
+                            </div>
+                        </div>
+
+                        <p class="hero-summary">
+                            Focused on instrumentation systems, electrical panel design, High Voltage, industrial automation, and AIoT hardware integration.
+                        </p>
+
+                        <div class="hero-actions">
+                            <button type="button" class="btn-primary" id="heroStartBtn">
+                                <span>View my history</span>
+                                <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+
+                            <div class="media-icons">
+                                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                                <a href="https://x.com/LanaSinggi665" target="_blank" rel="noopener" aria-label="X"><i class="ph ph-x-logo"></i></a>
+                                <a href="https://steamcommunity.com/profiles/76561199229599932/" target="_blank" rel="noopener" aria-label="Steam"><i class="ph ph-steam-logo"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Foto Bersih -->
+                    <div class="hero-right stagger-item" style="--d: 0.16s">
+                        <div class="hero-visual-card spotlight-card">
+                            <img src="image/kunjin1.jpeg" alt="Singgih Lana Pratikna" class="hero-img">
+                            <div class="hero-img-vignette"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-right">
-                <h3>PT Communication Cable Systems Indonesia Tbk</h3>
-                <p>11 Month ~ Production Operator</p>
-                <p>My responsibilities include operating production machinery, monitoring and recording production data (materials used), determining output quantities, and assisting with machine maintenance and other production-related tasks.</p>
-            </div>
-        </div>
+        </section>
 
-        <div class="experience-box">
-            <div class="col-left">
-                <div class="img-card">
-                    <img src="image/foto5.jpeg" alt="">
+        <!-- =========================================================
+             SLIDE 02: ABOUT ME (Efek Overlay: fx-vertical-doors)
+             ========================================================= -->
+        <section class="slide-panel" id="about"
+            data-step="SECTION 02"
+            data-title="ABOUT ME"
+            data-sub="Academic Background & Engineering Interests"
+            data-short="About"
+            data-fx="fx-vertical-doors">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">02 • PROFILE</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-photo-frame spotlight-card stagger-item" style="--d: 0.12s">
+                        <img src="Image/FotoSinggih.jpeg" alt="Singgih Lana Pratikna">
+                    </div>
+
+                    <div class="about-info-card spotlight-card stagger-item" style="--d: 0.2s">
+                        <h3 class="about-heading">Hi! I'm Singgih Lana Pratikna</h3>
+                        <p class="about-text">
+                            I am a third-year Electrical Engineering student at the National Institute of Technology Bandung with a strong interest in instrumentation systems, electrical systems, and panel design.
+                            In addition to academic activities, I am also active in the Electrical Engineering Student Association during my spare time,
+                            I use my time to learn technical software such as AutoCAD Electrical, ETAP, DIgSILENT, and other software. I also enjoy fishing as a hobby to maintain balance and recharge my energy.
+                        </p>
+
+                        <button type="button" class="btn-primary" id="aboutNextBtn">
+                            <span>See more</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-            <div class="col-right">
-                <h3>PT Sebastian Citra Indonesia (ROTI'O)</h3>
-                <p>7 Month ~ Baker & Barista</p>
-                <p>My responsibilities include handling daily inventory accuracy, administrative planning for the next day's sales, serving customers, and baking bread and making beverages.</p>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 03: EXPERIENCE (Efek Overlay: fx-diagonal-slice)
+             ========================================================= -->
+        <section class="slide-panel" id="experience"
+            data-step="SECTION 03"
+            data-title="EXPERIENCE"
+            data-sub="Work Track Record"
+            data-short="Experience"
+            data-fx="fx-diagonal-slice">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">03 • CAREER TRACK</span>
+                    <h2 class="section-title">Experience</h2>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="exp-card spotlight-card stagger-item" style="--d: 0.12s">
+                        <div class="exp-img-wrap">
+                            <img src="image/foto222.jpeg" alt="PT Communication Cable Systems Indonesia Tbk">
+                            <span class="exp-badge">11 Months</span>
+                        </div>
+                        <div class="exp-body">
+                            <span class="exp-role">Production Operator</span>
+                            <h3>PT Communication Cable Systems Indonesia Tbk</h3>
+                            <p>
+                                My responsibilities include operating production machinery, monitoring and recording production data (materials used), determining output quantities, and assisting with machine maintenance and other production-related tasks.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="exp-card spotlight-card stagger-item" style="--d: 0.22s">
+                        <div class="exp-img-wrap">
+                            <img src="image/foto5.jpeg" alt="PT Sebastian Citra Indonesia">
+                            <span class="exp-badge">7 Months</span>
+                        </div>
+                        <div class="exp-body">
+                            <span class="exp-role">Baker &amp; Barista</span>
+                            <h3>PT Sebastian Citra Indonesia (ROTI'O)</h3>
+                            <p>
+                                My responsibilities include handling daily inventory accuracy, administrative planning for the next day's sales, serving customers, and baking bread and making beverages.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 04: SKILLS (Efek Overlay: fx-staircase-bars)
+             ========================================================= -->
+        <section class="slide-panel" id="skill-page"
+            data-step="SECTION 04"
+            data-title="SKILLS & TOOLS"
+            data-sub="Engineering Software, Automation & Core Competencies"
+            data-short="Skills"
+            data-fx="fx-staircase-bars">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">04 • CAPABILITIES</span>
+                    <h2 class="section-title">Skills</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card spotlight-card stagger-item" style="--d: 0.1s">
+                        <div class="skill-card-top">
+                            <div class="skill-icon"><i class="fas fa-globe"></i></div>
+                            <h3>Language</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>English</span><span class="skill-tag">Intermediate</span></li>
+                            <li><span>Indonesian</span><span class="skill-tag">Native</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card spotlight-card stagger-item" style="--d: 0.18s">
+                        <div class="skill-card-top">
+                            <div class="skill-icon"><i class="fas fa-users"></i></div>
+                            <h3>Soft Skills</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>Problem Solving</span><i class="ph-bold ph-check-circle"></i></li>
+                            <li><span>Team Collaboration</span><i class="ph-bold ph-check-circle"></i></li>
+                            <li><span>Creativity</span><i class="ph-bold ph-check-circle"></i></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card spotlight-card stagger-item" style="--d: 0.26s">
+                        <div class="skill-card-top">
+                            <div class="skill-icon"><i class="fas fa-cogs"></i></div>
+                            <h3>Hard Skills</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li><span>AutoCAD Electrical</span><span class="skill-tag">CAD</span></li>
+                            <li><span>Proteus 8 Professional</span><span class="skill-tag">Simulation</span></li>
+                            <li><span>CX-Programmer Omron</span><span class="skill-tag">Basic</span></li>
+                            <li><span>Ecostruxure Automation Expert</span><span class="skill-tag">Basic</span></li>
+                            <li><span>MATLAB</span><span class="skill-tag">Basic</span></li>
+                            <li><span>Electrical Wiring &amp; Panel Design</span><span class="skill-tag">Core</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 05: COLLEGE ACTIVITIES (Efek Overlay: fx-3d-flip)
+             ========================================================= -->
+        <section class="slide-panel" id="services"
+            data-step="SECTION 05"
+            data-title="COLLEGE ACTIVITIES"
+            data-sub="Regarding College Activities"
+            data-short="Activity"
+            data-fx="fx-3d-flip">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">05 • CAMPUS &amp; INNOVATION</span>
+                    <h2 class="section-title">College Activities</h2>
+                    <p class="section-subtitle"></p> <!-- isi bagian >< jika ingin ada teks-->
+                </div>
+
+                <div class="activity-grid">
+                    <!-- Kegiatan 1 -->
+                    <article class="activity-card spotlight-card detail-trigger stagger-item" style="--d: 0.1s"
+                        data-category="WORKSHOP & MENTORING"
+                        data-title="ROBOTIC CLASS"
+                        data-images="image/foto2.JPG"
+                        data-tech="Arduino • Embedded C • PS Controller"
+                        data-desc="We teach the basic theory and implementation of making a car robot using an Arduino-based Playstation controller, guiding participants from circuit wiring to wireless motor control logic.">
+                        <div class="activity-img">
+                            <img src="image/foto2.JPG" alt="Robotic Class">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 1 Photos</span>
+                            <span class="overlay-hint"><i class="ph-bold ph-arrows-out-simple"></i> Detail</span>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-icon"><i class="ph ph-robot"></i></div>
+                            <h3>ROBOTIC CLASS 2024</h3>
+                            <p>We teach the basic theory and implementation of making a car robot using an Arduino-based Playstation controller.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kegiatan 2 -->
+                    <article class="activity-card spotlight-card detail-trigger stagger-item" style="--d: 0.16s"
+                        data-category="SOCIAL ENGINEERING"
+                        data-title="COMMUNITY SERVICE"
+                        data-images="image/foto20.jpeg, image/fotobindes1.jpeg, image/foto33.jpeg"
+                        data-tech="Public Street Lighting • Electrical Maintenance"
+                        data-desc="I was selected to join the technical division for this initiative; we installed and repaired solar-powered public street lighting in a village that previously lacked such facilities, and provided guidance on maintenance as well as instructions on how to address basic issues should they arise.">
+                        <div class="activity-img">
+                            <img src="image/foto20.jpeg" alt="Community Service">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 3 Photos</span>
+                            <span class="overlay-hint"><i class="ph-bold ph-arrows-out-simple"></i> Detail</span>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-icon"><i class="ph ph-solar-panel"></i></div>
+                            <h3>COMMUNITY SERVICE 2025</h3>
+                            <p>I was selected to join the technical division for this initiative, we installed and repaired public street lighting in a village that lacked such facilities, and provided guidance on maintenance.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kegiatan 3 -->
+                    <article class="activity-card spotlight-card detail-trigger stagger-item" style="--d: 0.22s"
+                        data-category="GRANT PROGRAM (PKM)"
+                        data-title="HIBAH PENGABDIAN KEPADA MASYARAKAT (PKM) — SMART BUDIDAYA MAGGOT IoT"
+                        data-images="image/fotog63.jpeg, image/pkm1.jpeg, image/pkm2.jpeg, image/pkm3.jpeg, image/pkm4.jpeg, image/pkm5.jpeg"
+                        data-tech="IoT Monitoring • Automated Climate Control"
+                        data-desc="Designed and developed an IoT-based smart maggot cultivation system for real-time environmental monitoring, automated temperature control, and growth-cycle management across multiple cultivation trays.">
+                        <div class="activity-img">
+                            <img src="image/fotog63.jpeg" alt="PKM Smart Maggot IoT">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 6 Photos</span>
+                            <span class="overlay-hint"><i class="ph-bold ph-arrows-out-simple"></i> Detail</span>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-icon"><i class="ph ph-chalkboard-teacher"></i></div>
+                            <h3>HIBAH PKM: SMART BUDIDAYA MAGGOT IoT 2026</h3>
+                            <p>Designed and developed an IoT-based smart maggot cultivation system for real-time environmental monitoring and automated temperature control.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kegiatan 4 -->
+                    <article class="activity-card spotlight-card detail-trigger stagger-item" style="--d: 0.28s"
+                        data-category="NATIONAL AWARD • GOLD MEDAL"
+                        data-title="Gold Medalist ~ Pekan Inovasi Nasional (PIN) Vol. 3, UMB (Juli 2026)"
+                        data-images="image/foto60.jpeg, image/alga1.jpeg, image/alga2.jpeg, image/alga3.jpeg"
+                        data-tech="AIoT • ESP32 • Instrumentation & Sensor Architecture"
+                        data-desc="1. My team and I won a gold medal through the AlgaWall project. We created a smart microalgae photobioreactor system that captures CO₂ (carbon dioxide) and converts it into O₂ (oxygen), based on Artificial Intelligence of Things (AIoT) for sustainable buildings.&#10;&#10;2. Responsible for instrumentation system integration, ESP32 microcontroller programming, and IoT-based sensor communication architecture.">
+                        <div class="activity-img">
+                            <img src="image/foto60.jpeg" alt="Gold Medalist PIN Vol 3">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 4 Photos</span>
+                            <span class="overlay-hint"><i class="ph-bold ph-arrows-out-simple"></i> Detail</span>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-icon"><i class="ph ph-circuitry"></i></div>
+                            <h3>Gold Medalist ~ Pekan Inovasi Nasional (PIN) Vol. 3, UMB (Juli 2026)</h3>
+                            <p>Won a gold medal through the AlgaWall AIoT microalgae photobioreactor project; led ESP32 programming &amp; instrumentation integration.</p>
+                        </div>
+                    </article>
+
+                    <!-- Kegiatan 5: COMMUNITY SERVICE 2026 -->
+                    <article class="activity-card spotlight-card detail-trigger stagger-item" style="--d: 0.34s"
+                        data-category="SOCIAL ENGINEERING • 2026"
+                        data-title="COMMUNITY SERVICE 2026"
+                        data-images="image/fotobindes2.jpeg, image/fotobindes3.jpeg, image/fotobindes4.jpeg, image/fotobindes5.jpeg, image/fotobindes6.jpeg, image/fotobindes7.jpeg, image/fotobindes8.jpeg, image/fotobindes9.jpeg, image/fotobindes10.jpeg" alt="Community Service 2026"
+                        data-tech="Electrical Installation • Safety Inspection & Community Empowerment"
+                        data-desc="Being chosen as the project lead for this initiative has been a valuable experience for me. Together with fellow Electrical Engineering students from the class of 2024, we installed two public streetlights in Kampung Cikurutug, Ciburial Village. It is our hope that the knowledge we have gained on campus can be applied directly within the community, providing tangible benefits for the safety and comfort of the local residents.">
+                        <div class="activity-img">
+                            <img src="image/fotobindes2.jpeg" alt="Community Service 2026">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 9 Photos</span>
+                            <span class="overlay-hint"><i class="ph-bold ph-arrows-out-simple"></i> Detail</span>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-icon"><i class="ph ph-lightbulb"></i></div>
+                            <h3>COMMUNITY SERVICE 2026</h3>
+                            <p>The community service program, which involves providing public road facilities in Ciburial Village, serves as a practical application of knowledge by Electrical Engineering students from the class of 2024.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 06: DOCUMENTATION (Efek Overlay: fx-pixel-shutter)
+             ========================================================= -->
+        <section class="slide-panel" id="projects"
+            data-step="SECTION 06"
+            data-title="DOCUMENTATION"
+            data-sub="Visual Archive of Fieldwork, Labs & Competitions"
+            data-short="Documentation"
+            data-fx="fx-pixel-shutter">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">06 • FIELD ARCHIVE</span>
+                    <h2 class="section-title">Documentation</h2>
+                    <p class="section-subtitle"></p> <!-- isi bagian >< jika ingin ada teks-->
+                </div>
+
+                <div class="docs-grid stagger-item" style="--d: 0.14s" id="docsGrid">
+                    <div class="doc-card" data-doc-index="0"><img src="image/foto31.jpeg" alt="Documentation 1"><span class="doc-num">01</span></div>
+                    <div class="doc-card" data-doc-index="1"><img src="image/foto32.jpeg" alt="Documentation 2"><span class="doc-num">02</span></div>
+                    <div class="doc-card" data-doc-index="2"><img src="image/foto33.jpeg" alt="Documentation 3"><span class="doc-num">03</span></div>
+                    <div class="doc-card" data-doc-index="3"><img src="image/foto34.jpeg" alt="Documentation 4"><span class="doc-num">04</span></div>
+                    <div class="doc-card" data-doc-index="4"><img src="image/foto35.jpeg" alt="Documentation 5"><span class="doc-num">05</span></div>
+                    <div class="doc-card" data-doc-index="5"><img src="image/foto36.jpeg" alt="Documentation 6"><span class="doc-num">06</span></div>
+                    <div class="doc-card" data-doc-index="6"><img src="image/foto57.jpeg" alt="Documentation 7"><span class="doc-num">07</span></div>
+                    <div class="doc-card" data-doc-index="7"><img src="image/foto64.jpg" alt="Documentation 8"><span class="doc-num">08</span></div>
+                    <div class="doc-card" data-doc-index="8"><img src="image/foto59.jpeg" alt="Documentation 9"><span class="doc-num">09</span></div>
+                    <div class="doc-card" data-doc-index="9"><img src="image/foto40.jpeg" alt="Documentation 10"><span class="doc-num">10</span></div>
+                    <div class="doc-card" data-doc-index="10"><img src="image/foto41.jpeg" alt="Documentation 11"><span class="doc-num">11</span></div>
+                    <div class="doc-card" data-doc-index="11"><img src="image/foto42.jpeg" alt="Documentation 12"><span class="doc-num">12</span></div>
+                    <div class="doc-card" data-doc-index="12"><img src="image/foto43.jpeg" alt="Documentation 13"><span class="doc-num">13</span></div>
+                    <div class="doc-card" data-doc-index="13"><img src="image/foto62.jpeg" alt="Documentation 14"><span class="doc-num">14</span></div>
+                    <div class="doc-card" data-doc-index="14"><img src="image/foto45.jpeg" alt="Documentation 15"><span class="doc-num">15</span></div>
+                    <div class="doc-card" data-doc-index="15"><img src="image/foto46.jpeg" alt="Documentation 16"><span class="doc-num">16</span></div>
+                    <div class="doc-card" data-doc-index="16"><img src="image/foto47.jpeg" alt="Documentation 17"><span class="doc-num">17</span></div>
+                    <div class="doc-card" data-doc-index="17"><img src="image/foto48.jpeg" alt="Documentation 18"><span class="doc-num">18</span></div>
+                    <div class="doc-card" data-doc-index="18"><img src="image/foto49.jpeg" alt="Documentation 19"><span class="doc-num">19</span></div>
+                    <div class="doc-card" data-doc-index="19"><img src="image/foto50.jpeg" alt="Documentation 20"><span class="doc-num">20</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 07: PROJEK (Efek Overlay: fx-laser-curtain)
+             ========================================================= -->
+        <section class="slide-panel" id="work"
+            data-step="SECTION 07"
+            data-title="PROJECTS"
+            data-sub="Hardware Prototypes, Control Panels & PLC Systems"
+            data-short="Projects"
+            data-fx="fx-laser-curtain">
+            <div class="slide-scroll-area">
+                <div class="section-header stagger-item" style="--d: 0.05s">
+                    <span class="section-kicker">07 • TECHNICAL SHOWCASE</span>
+                    <h2 class="section-title">Project</h2>
+                    <p class="section-subtitle"></p> <!-- isi bagian >< jika ingin ada teks-->
+                </div>
+
+                <div class="work-grid">
+                    <!-- Projek 1 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.1s"
+                        data-category="PROJECT 01"
+                        data-title="PCB for Smart Maggot Farm System"
+                        data-images="image/foto61.png, image/foto60.jpeg, image/foto62.jpeg"
+                        data-tech="ESP32 • Sensor Instrumentation • AIoT"
+                        data-desc="Design PCB for An IoT-based temperature and humidity automation system to improve the efficiency of the maggot cultivation cycle on multi-tiered racks.">
+                        <div class="work-img">
+                            <img src="image/foto61.png" alt="Project 1">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 3 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>01 • IoT &amp; INSTRUMENTATION</span>
+                                <h3>Design PCB for Smart Maggot Farm System</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+
+                    <!-- Projek 2 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.15s"
+                        data-category="PROJECT 02"
+                        data-title="Home Electrical Design"
+                        data-images="image/foto56.jpeg"
+                        data-tech="AutoCAD Electrical • Wiring & Protection"
+                        data-desc="Designing the layout of electrical panel components, industrial wiring routes, and electrical protection systems in accordance with technical standards.">
+                        <div class="work-img">
+                            <img src="image/foto56.jpeg" alt="Project 2">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 1 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>02 • ELECTRICAL DESIGN</span>
+                                <h3>Home electrical design</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+
+                    <!-- Projek 3 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.2s"
+                        data-category="PROJECT 03"
+                        data-title="Design PCB for Project Alga Sense Wall"
+                        data-images="image/alga4.png, image/alga5.png"
+                        data-tech="IoT Sensors • Automated Climate Control"
+                        data-desc="Integration of an instrumentation system and an ESP32 microcontroller for real-time air quality monitoring and the conversion of CO₂ into O₂.">
+                        <div class="work-img">
+                            <img src="image/alga4.png" alt="Project 3">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 2 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>03 • AUTOMATION</span>
+                                <h3>Design PCB for Project Alga Sense Wall</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+
+                    <!-- Projek 4 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.25s"
+                        data-category="PROJECT 04"
+                        data-title="Arduino Wireless Car Robot"
+                        data-images="image/foto53.jpeg"
+                        data-tech="Arduino • Motor Driver • PS Controller"
+                        data-desc="Implementasi kendali aktuator motor DC menggunakan mikrokontroler Arduino dan antarmuka kontroler nirkabel untuk edukasi robotika.">
+                        <div class="work-img">
+                            <img src="image/foto53.jpeg" alt="Project 4">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 1 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>04 • ROBOTICS</span>
+                                <h3>Integration of Cx-Programmer with Factory I/O</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+
+                    <!-- Projek 5 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.3s"
+                        data-category="PROJECT 05"
+                        data-title="Home Electrical Design"
+                        data-images="image/foto54.png"
+                        data-tech="AutoCAD Electrical • Wiring & Protection"
+                        data-desc="Designing the layout of electrical panel components, industrial wiring routes, and electrical protection systems in accordance with technical standards.">
+                        <div class="work-img">
+                            <img src="image/foto54.png" alt="Project 5">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 1 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>05 • ELECTRICAL DESIGN</span>
+                                <h3>Home Electrical Design</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+
+                    <!-- Projek 6 -->
+                    <article class="work-card spotlight-card detail-trigger stagger-item" style="--d: 0.35s"
+                        data-category="PROJECT 06"
+                        data-title="Gas Leak Warning System"
+                        data-images="image/foto55.png"
+                        data-tech="AutoCAD"
+                        data-desc="Manual component design in AutoCAD">
+                        <div class="work-img">
+                            <img src="image/foto55.png" alt="Project 6">
+                            <span class="multi-photo-badge"><i class="ph-bold ph-images"></i> 1 Photos</span>
+                        </div>
+                        <div class="work-overlay-bar">
+                            <div>
+                                <span>06 • Design</span>
+                                <h3>Gas Leak Warning System</h3>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         OVERLAY 2: DETAIL DRAWER OVERLAY DENGAN NAVIGASI BAWAH
+         ========================================================= -->
+    <aside class="drawer-overlay" id="drawerOverlay" aria-hidden="true">
+        <div class="drawer-backdrop" id="drawerBackdrop"></div>
+        <div class="drawer-panel">
+            <div class="drawer-top-bar">
+                <span class="drawer-cat" id="drawerCategory">CATEGORY</span>
+                <button type="button" class="overlay-close-btn" id="drawerCloseBtn" aria-label="Close Detail">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Multi-Photo Carousel -->
+            <div class="drawer-media-wrapper">
+                <div class="drawer-carousel" id="drawerCarousel">
+                    <div class="drawer-carousel-track" id="drawerCarouselTrack">
+                        <!-- Diisi secara dinamis oleh script.js -->
+                    </div>
+                </div>
+
+                <!-- Bar Navigasi Bawah Sejajar dengan Angka -->
+                <div class="carousel-controls-bar">
+                    <span class="carousel-counter" id="drawerPhotoCounter">1 / 3</span>
+
+                    <div class="carousel-dots" id="drawerCarouselDots"></div>
+
+                    <div class="carousel-nav-buttons">
+                        <button type="button" class="carousel-arrow prev" id="drawerPrevPhoto" aria-label="Previous Photo">
+                            <i class="ph-bold ph-caret-left"></i>
+                        </button>
+                        <button type="button" class="carousel-arrow next" id="drawerNextPhoto" aria-label="Next Photo">
+                            <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="drawer-body">
+                <h3 class="drawer-title" id="drawerTitle">Project Title</h3>
+                <div class="drawer-tech" id="drawerTech">Tech Stack</div>
+                <p class="drawer-desc" id="drawerDesc">Description goes here.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         OVERLAY 3: LIGHTBOX GALLERY OVERLAY (DOKUMENTASI)
+         ========================================================= -->
+    <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <button type="button" class="overlay-close-btn lightbox-close" id="lightboxCloseBtn" aria-label="Close Gallery">
+            <i class="ph-bold ph-x"></i>
+        </button>
+
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous Photo">
+            <i class="ph-bold ph-caret-left"></i>
+        </button>
+
+        <div class="lightbox-stage">
+            <img id="lightboxImg" src="" alt="Documentation Fullscreen">
+            <div class="lightbox-caption">
+                <span id="lightboxCounter">01 / 20</span>
+                <span>Field &amp; Academic Documentation</span>
             </div>
         </div>
 
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next Photo">
+            <i class="ph-bold ph-caret-right"></i>
+        </button>
     </div>
-</section>
 
-<section class="skill-page" id="skill-page">
-    <div class="title">
-        <h2 class="section-title">Skills</h2>
-    </div>
-
-    <div class="skills-container">
-
-        <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-            <h3><i class="fas fa-globe"></i> Language </h3>
-            <hr>
-            <ul>
-                <li>English - intermediate</li>
-                <li>Indonesian - native</li>
-            </ul>
-        </div>
-
-        <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-            <h3><i class="fas fa-users"></i> Soft Skills</h3>
-            <hr>
-            <ul>
-                <li>Problem Solving</li>
-                <li>Team Collaboration</li>
-                <li>Creativity</li>
-            </ul>
-        </div>
-
-        <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-            <h3><i class="fas fa-cogs"></i> Hard Skills</h3>
-            <hr>
-            <ul>
-                <li>AutoCAD Electrical</li>
-                <li>Proteus 8 Professional</li>
-                <li>CX-Programmer Omron - Basic</li>
-                <li>Ecostruxure Automation Expert - Basic</li>
-                <li>MATLAB - basic</li>
-                <li>Electrical Wiring & Panel Design</li>
-            </ul>
-        </div>
-
-    </div>
-</section>
-
-<section class="services" id="services">
-    <div class="title">
-        <h2 class="section-title" data-aos="fade-up" data-aos-duration="1000">College activities</h2>
-        <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"></p>
-    </div>
-    <div class="content">
-        <div class="card" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="400">
-            <div class="service-icon">
-                <i class="ph ph-robot"></i>
-            </div>
-            <div class="info">
-                <h3>ROBOTIC CLASS</h3>
-                <p>We teach the basic theory and implementation of making a car robot using an Arduino-based Playstation controller. </p>
-            </div>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-            <div class="service-icon">
-                <i class="ph ph-solar-panel"></i>
-            </div>
-            <div class="info">
-                <h3>COMMUNITY SERVICE</h3>
-                <p>We installed and repaired public street lighting in a village that still lacks public street lighting, and we provided guidance on maintenance and examples of basic handling if a problem arises. </p>
-            </div>
-        </div>
-        <div class="card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="400">
-            <div class="service-icon">
-                <i class="ph ph-chalkboard-teacher"></i>
-            </div>
-            <div class="info">
-                <h3>HIBAH PENGABDIAN KEPADA MASYARAKAT (PKM) <br>
-                SISTEM SMART BUDIDAYA MAGGOT IoT  </h3>
-                <p>Designed and developed an IoT-based smart maggot cultivation system for real-time environmental monitoring, automated temperature control, and growth-cycle management across multiple cultivation trays. </p>
-            </div>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-            <div class="service-icon">
-                <i class="ph ph-circuitry"></i>
-            </div>
-            <div class="info">
-                <h3>Gold Medalist ~ Pekan Inovasi Nasional (PIN) Vol. 3, UMB (Juli 2026)</h3>
-                <p>1. My team and I won a gold medal through the AlgaWall project. We created a smart microalgae photobioreactor system that captures CO₂ (carbon dioxide) and converts it into O₂ (oxygen), based on Artificial Intelligence of Things (AIoT) for sustainable buildings. <br> 
-                    2. Responsible for instrumentation system integration, ESP32 microcontroller programming, and IoT-based sensor communication architecture.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="projects" id="projects">
-    <div class="title">
-        <h2 class="section-title" data-aos="fade-up">Documentation</h2>
-    </div>
-
-    <div class="project-slider" data-aos="fade-up" data-aos-delay="200">
-        <div class="project-track">
-
-            <div class="project-card">
-                <img src="image/foto31.jpeg" alt="Project 1">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto32.jpeg" alt="Project 2">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto33.jpeg" alt="Project 3">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto34.jpeg" alt="Project 4">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto35.jpeg" alt="Project 5">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto36.jpeg" alt="Project 6">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto57.jpeg" alt="Project 7">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto64.jpg" alt="Project 8">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto59.jpeg" alt="Project 9">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto40.jpeg" alt="Project 10">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto41.jpeg" alt="Project 11">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto42.jpeg" alt="Project 12">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto43.jpeg" alt="Project 13">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto62.jpeg" alt="Project 14">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto45.jpeg" alt="Project 15">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto46.jpeg" alt="Project 16">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto47.jpeg" alt="Project 17">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto48.jpeg" alt="Project 18">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto49.jpeg" alt="Project 19">
-            </div>
-
-            <div class="project-card">
-                <img src="image/foto50.jpeg" alt="Project 20">
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="work" id="work">
-    <div class="title">
-        <h2 class="section-title" data-aos="fade-up" data-aos-duration="1000">Projek</h2>
-    </div>
-    <div class="content">
-        <div class="card" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
-            <div class="card-img">
-                <img src="image/foto61.png" alt="">
-            </div>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-            <div class="card-img">
-                <img src="image/foto56.jpeg" alt="">
-            </div>
-        </div>
-        <div class="card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-            <div class="card-img">
-                <img src="image/foto52.jpeg" alt="">
-            </div>
-        </div>
-        <div class="card" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="400">
-            <div class="card-img">
-                <img src="image/foto53.jpeg" alt="">
-            </div>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-            <div class="card-img">
-                <img src="image/foto54.png" alt="">
-            </div>
-        </div>
-        <div class="card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="400">
-            <div class="card-img">
-                <img src="image/foto55.png" alt="">
-            </div>
-        </div>
-    </div>
-</section>
-
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
